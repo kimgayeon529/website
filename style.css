@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light;
+  --page: #f5f6f7;
+  --paper: #fff;
+  --text: #202b34;
+  --muted: #697780;
+  --rule: #dce2e5;
+  --accent: #527b82;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 13px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.site-header { padding: 18px 24px 12px; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.header-top { position: relative; display: flex; max-width: 1000px; align-items: center; justify-content: center; margin: 0 auto; }
+.english-name { margin: 0; font: 800 14px "Manrope", sans-serif; letter-spacing: .13em; }
+.english-name:hover { color: var(--accent); text-decoration: none; }
+.header-actions { position: absolute; right: 0; display: flex; align-items: center; gap: 9px; }
+.language-switch { display: flex; overflow: hidden; border: 1px solid #d5dadd; border-radius: 3px; }
+.language-button, .pdf-button { min-height: 29px; padding: 0 10px; border: 0; cursor: pointer; font-size: 10px; }
+.language-button { background: var(--paper); color: var(--muted); }
+.language-button.is-active { background: var(--text); color: #fff; }
+.pdf-button { border: 1px solid #d5dadd; border-radius: 3px; background: var(--paper); color: var(--muted); }
+.pdf-button:hover { border-color: var(--accent); color: var(--accent); }
+.site-nav { display: flex; justify-content: center; gap: 23px; margin: 12px auto 0; }
+.site-nav a, .site-nav span { color: var(--muted); font: 9px "Manrope", sans-serif; letter-spacing: .08em; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); }
+
+.resume-sheet {
+  width: min(100% - 48px, 960px);
+  min-height: 900px;
+  margin: 28px auto 45px;
+  padding: 44px 52px 28px;
+  border: 1px solid #d8dddf;
+  background: var(--paper);
+}
+.sheet-date { margin-bottom: 24px; color: var(--muted); font: 10px "Manrope", sans-serif; text-align: right; letter-spacing: .06em; }
+.identity { display: flex; justify-content: space-between; gap: 30px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.identity-main { align-self: center; }
+.identity-label { margin: 0 0 4px; color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.identity h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.06em; line-height: 1.4; }
+.identity-role { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.contact-list { display: grid; min-width: 175px; gap: 4px; align-content: center; font-style: normal; text-align: right; }
+.contact-list div { display: flex; justify-content: flex-end; gap: 10px; }
+.contact-list span { color: var(--muted); font-size: 9px; }
+.contact-list p, .contact-list a { margin: 0; font-size: 10px; }
+.summary { margin: 23px 0 26px; font-size: 12px; line-height: 1.9; }
+.resume-columns { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 40px; }
+.resume-section { margin: 0 0 28px; scroll-margin-top: 20px; }
+.resume-section h2 {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--accent);
+  font: 700 9px "Manrope", "Noto Sans KR", sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.entry { margin: 0 0 18px; }
+.entry:last-child { margin-bottom: 0; }
+.entry-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.entry h3, .skill-entry h3 { margin: 0; font-size: 12px; font-weight: 700; }
+.entry p, .skill-entry p, .sidebar .resume-section > p { margin: 2px 0 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+.entry-date { flex: 0 0 auto; color: var(--muted); font-size: 9px; }
+.continued { padding-top: 3px; font-family: "Manrope", sans-serif; letter-spacing: .03em; }
+.skill-entry { margin-bottom: 15px; }
+.skill-entry h3 { font-size: 10px; }
+.sheet-footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 25px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 9px; }
+
+@media (max-width: 680px) {
+  .site-header { padding-inline: 16px; }
+  .header-top { justify-content: flex-start; min-height: 34px; }
+  .english-name { font-size: 12px; }
+  .header-actions { right: 0; }
+  .site-nav { justify-content: flex-start; gap: 17px; max-width: 1000px; overflow-x: auto; padding: 2px 0; }
+  .resume-sheet { width: calc(100% - 24px); min-height: auto; margin-block: 14px 28px; padding: 27px 23px 22px; }
+  .identity { gap: 15px; }
+  .contact-list { min-width: 0; }
+  .resume-columns { grid-template-columns: minmax(0, 1fr) 170px; gap: 24px; }
+}
+
+@media (max-width: 480px) {
+  .site-header { padding: 14px 12px 10px; }
+  .header-top { min-height: 34px; }
+  .header-actions { gap: 5px; }
+  .language-button, .pdf-button { min-height: 27px; padding-inline: 7px; font-size: 9px; }
+  .site-nav { gap: 14px; margin-top: 9px; }
+  .site-nav a { font-size: 8px; }
+  .resume-sheet { width: calc(100% - 18px); padding: 22px 18px; }
+  .sheet-date { margin-bottom: 15px; }
+  .identity { flex-direction: column; gap: 14px; }
+  .contact-list { grid-template-columns: 1fr; gap: 5px; text-align: left; }
+  .contact-list div { justify-content: flex-start; }
+  .summary { margin-top: 18px; }
+  .resume-columns { grid-template-columns: 1fr; gap: 0; }
+  .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 2px; border-top: 1px solid var(--rule); }
+  .sidebar .resume-section { margin-top: 18px; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; }
+  .site-header { padding: 0 0 8px; border: 0; }
+  .header-actions, .site-nav { display: none; }
+  .header-top { justify-content: flex-start; }
+  .resume-sheet { width: 100%; min-height: 0; margin: 0; padding: 16px 20px; border: 1px solid #ccc; }
+  .resume-section, .identity, .entry { break-inside: avoid; }
+}
